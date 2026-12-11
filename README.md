@@ -2,18 +2,18 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/apache-tika-secure?referralCode=ZqgrJ0)
 
-Deploy a private Apache Tika 4.2.0 parsing service behind an authenticated HTTPS proxy on Railway.
+Deploy a private Apache Tika 4.3.0 parsing service behind an authenticated HTTPS proxy on Railway.
 
 The Deploy on Railway button is added after the published route is verified.
 
 ## What this deploys
 
-- Apache Tika Server `4.2.0-1-full`, pinned to the official Linux/AMD64 image digest
-- Caddy `2.10.2-alpine`, pinned by digest
+- Apache Tika Server `4.3.0-1-full`, pinned to the official Linux/AMD64 image digest
+- Caddy `2.11.7-alpine`, pinned by digest
 - A public Caddy proxy with generated HTTP Basic authentication
 - A private Tika service reachable only over Railway's internal network
 
-Apache Tika 4.2.0 is the newest stable source release and ships an official container tagged `4.2.0-1-full`; this template deliberately uses the newest stable official container release instead of a prerelease or locally repackaged binary.
+This template uses the official Apache Tika `4.3.0-1-full` container.
 
 ## Usage
 
@@ -52,14 +52,14 @@ Update the official Tika and Caddy tags and immutable digests, review Apache sec
 
 ```bash
 npm test
-BASE_URL=https://your-domain.example BASIC_AUTH_USER=tika BASIC_AUTH_PASSWORD=... ./scripts/smoke.sh
+BASE_URL=https://your-domain.example BASIC_AUTH_USER=tika BASIC_AUTH_PASSWORD=... SMOKE_PHASE=boot python3 scripts/smoke.py
 ```
 
 ## Upstream
 
-- Tika source: https://github.com/apache/tika/tree/4.2.0
+- Tika source: https://github.com/apache/tika/tree/4.3.0
 - Tika Docker source: https://github.com/apache/tika-docker
-- Documentation: https://tika.apache.org/4.2.0/
+- Documentation: https://tika.apache.org/4.3.0/
 - License: Apache License 2.0
 
 This repository contains only Railway deployment adapters and documentation. Apache Tika and Apache are trademarks of their respective owners. This project is not affiliated with Apache or Railway.
